@@ -1,0 +1,70 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+:root {
+  --background: #F9FAFB;
+  --card: #FFFFFF;
+  --accent: #F3F4F6;
+  --primary: #111111;
+  --secondary: #F3F4F6;
+  --foreground: #111111;
+  --muted-foreground: #666666;
+  --border: #E5E7EB;
+  --input: #D1D5DB;
+  --destructive: #111111;
+  --ring: #111111;
+  --primary-foreground: #FFFFFF;
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --card-foreground: var(--foreground);
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-heading: 'Playfair Display Variable', Georgia, serif;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font: 15px/1.5 var(--font-body);
+  }
+
+  button, input {
+    font-family: var(--font-body);
+  }
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='dialog-content'], [data-slot='dialog-overlay'] {
+    animation: none;
+  }
+}

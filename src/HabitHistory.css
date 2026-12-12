@@ -1,0 +1,315 @@
+.habit-history {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.history-card {
+  height: 100%;
+  gap: 13px;
+  padding: 18px;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px #11111105;
+}
+
+.history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.history-heading h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.habit-filter {
+  position: relative;
+  max-width: min(100%, 190px);
+}
+
+.habit-filter select {
+  width: 100%;
+  min-height: 36px;
+  appearance: none;
+  padding: 5px 29px 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.habit-filter svg {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  width: 14px;
+  height: 14px;
+  color: var(--muted-foreground);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.habit-filter select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.calendar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calendar-navigation p::first-letter {
+  text-transform: uppercase;
+}
+
+.calendar-navigation button {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekday,
+.calendar-cell {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-weekday {
+  color: var(--muted-foreground);
+  padding-bottom: 3px;
+  font-size: 12px;
+}
+
+.calendar-cell {
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.calendar-muted {
+  color: var(--muted-foreground);
+  opacity: .57;
+}
+
+.calendar-day {
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  border-color: var(--muted-foreground);
+}
+
+.calendar-day[aria-current='date'] {
+  font-weight: 700;
+}
+
+.calendar-day[data-status='partial'],
+.calendar-legend [data-status='partial'] {
+  background: var(--border);
+}
+
+.calendar-day[data-status='full'],
+.calendar-legend [data-status='full'] {
+  background: #444444;
+  color: #FFFFFF;
+}
+
+.calendar-day[aria-pressed='true'] {
+  outline: 1px solid var(--foreground);
+  outline-offset: 2px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.calendar-day:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.calendar-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.calendar-legend li span {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.calendar-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 12px;
+  min-height: 41px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 13px;
+}
+
+.calendar-details time,
+.chart-tooltip time {
+  font-weight: 600;
+}
+
+.calendar-details p,
+.chart-caption,
+.chart-note,
+.chart-tooltip p {
+  color: var(--muted-foreground);
+}
+
+.period-switcher {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--background);
+  white-space: nowrap;
+}
+
+.period-switcher button {
+  min-height: 29px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.period-switcher button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.chart-caption,
+.chart-note {
+  font-size: 13px;
+}
+
+.chart-note {
+  font-size: 12px;
+}
+
+.progress-chart {
+  flex: 1;
+  min-width: 0;
+  min-height: 167px;
+  font-size: 11px;
+}
+
+.weekly-chart-section {
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+
+.weekly-chart-section h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.weekly-chart {
+  height: 104px;
+  min-width: 0;
+  font-size: 11px;
+}
+
+:is(.progress-chart, .weekly-chart) .recharts-cartesian-axis-tick-value {
+  fill: var(--muted-foreground);
+}
+
+.chart-tooltip {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: 0 3px 10px #11111110;
+  font-size: 12px;
+}
+
+.chart-empty {
+  display: grid;
+  flex: 1;
+  min-height: 147px;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.chart-empty svg {
+  width: 27px;
+  height: 27px;
+  margin-bottom: 4px;
+  color: var(--muted-foreground);
+  stroke-width: 1.5;
+}
+
+.chart-empty p {
+  font-weight: 550;
+}
+
+.chart-empty span {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+@media (max-width: 840px) {
+  .habit-history {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progress-chart {
+    flex: none;
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .habit-history {
+    gap: 10px;
+  }
+
+  .history-card {
+    gap: 11px;
+    padding: 13px;
+  }
+}
